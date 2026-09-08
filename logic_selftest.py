@@ -3,7 +3,7 @@ Selftest — ncg-3: digital-logic no-code -> Verilog -> Verilator +
 iCE40.
 
 Run from polari-framework/:
-    python3 -m hwdigital.selftest_logic
+    python3 -m hwdigital.logic_selftest
 
 The python reference evaluator proves the seeded designs' semantics
 (truth table + counter behavior); the generated self-checking bench
@@ -21,10 +21,10 @@ from types import SimpleNamespace
 sys.path.insert(0, os.path.dirname(
     os.path.dirname(os.path.abspath(__file__))))
 
-from hwdigital import logic_verilog as lv
+from hwdigital.custom import logic_verilog as lv
 from hwdigital.logic_basis import SEED_LOGIC_DESIGNS, SEED_LOGIC_NODES
-from hwdigital.logic_compile import compile_logic_design
-from hwdigital.logic_sim import (LogicSimulator, design_specs,
+from hwdigital.logic_compile_seed import compile_logic_design
+from hwdigital.custom.logic_sim import (LogicSimulator, design_specs,
                                  is_clocked, load_design)
 from polariNoCode.graph_compilers import compile_with
 
@@ -105,7 +105,7 @@ def _compiler_seam():
     m = _mgr()
     row = SimpleNamespace(
         name='hwdigital-logic', domain='hwdigital',
-        compiler_ref='hwdigital.logic_compile:compile_logic_design',
+        compiler_ref='hwdigital.logic_compile_seed:compile_logic_design',
         enabled=True)
     result = compile_with(row, {'manager': m,
                                 'design_name': 'demo-counter2'})

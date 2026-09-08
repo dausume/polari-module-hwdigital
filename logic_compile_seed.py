@@ -1,12 +1,12 @@
 """
-@module hwdigital.logic_compile
+@module hwdigital.logic_compile_seed
 
 ncg-3: the registered graph compiler ('hwdigital-logic') — the
 circuit-world sibling of scoring's 'judicial-fork'. Domain rows in,
 generated artifacts out, through the SAME GraphCompilerDefinition
 seam (enable knob on the row, provenance on the artifacts). The C
 side is COMPOSED, not reinvented: firmware talks to the design
-through grpcbridge.c_twin structs + hwfpga register defines — this
+through grpcbridge.custom.c_twin structs + hwfpga register defines — this
 compiler only adds the HDL the diagram describes.
 
 @consumers
@@ -14,7 +14,7 @@ compiler only adds the HDL the diagram describes.
   - polariNoCode.graph_compilers (SEED_GRAPH_COMPILERS entry)
 """
 
-from hwdigital import logic_verilog as lv
+from hwdigital.custom import logic_verilog as lv
 
 
 def compile_logic_design(domain_rows):
@@ -41,7 +41,7 @@ def compile_logic_design(domain_rows):
 SEED_HWDIGITAL_COMPILER = {
     'name': 'hwdigital-logic',
     'domain': 'hwdigital',
-    'compiler_ref': 'hwdigital.logic_compile:compile_logic_design',
+    'compiler_ref': 'hwdigital.logic_compile_seed:compile_logic_design',
     'description': 'LogicBlockNode diagram rows -> synthesizable '
                    'Verilog + self-checking bench (python reference '
                    'evaluator supplies expected values); iCE40 is '

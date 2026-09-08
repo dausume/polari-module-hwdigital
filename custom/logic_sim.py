@@ -1,5 +1,5 @@
 """
-@module hwdigital.logic_sim
+@module hwdigital.custom.logic_sim
 
 ncg-3: the pure-python REFERENCE EVALUATOR for LogicBlockNode designs
 — the second implementation that keeps the Verilog generator honest
